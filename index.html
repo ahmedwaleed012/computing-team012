@@ -1,205 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team Computing | Who We Are</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #4f46e5;
-      --secondary: #22c55e;
-      --dark: #0f172a;
-      --light: #f8fafc;
-      --card: #ffffff;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camps & Programs | الكامبات المتاحة</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+        }
 
-    * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
 
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(180deg, #eef2ff, #f8fafc);
-      color: var(--dark);
-    }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
 
-    header {
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 20px;
-      background: radial-gradient(circle at top, #6366f1, #1e1b4b);
-      color: white;
-    }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
 
-    header h1 {
-      font-size: 3.5rem;
-      margin-bottom: 10px;
-    }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
 
-    header span {
-      color: var(--secondary);
-    }
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
 
-    header p {
-      max-width: 700px;
-      font-size: 1.2rem;
-      opacity: 0.95;
-    }
+        .card:hover {
+            transform: translateY(-10px);
+        }
 
-    section {
-      padding: 80px 8%;
-    }
+        .card h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0;
+        }
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 50px;
-    }
+        .badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
 
-    .section-title h2 {
-      font-size: 2.4rem;
-      margin-bottom: 10px;
-    }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
 
-    .section-title p {
-      max-width: 700px;
-      margin: auto;
-      color: #475569;
-    }
+        ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: start;
+            gap: 8px;
+        }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-    }
+        ul li::before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+        }
 
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 30px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+        .outcome-box {
+            background: #f0fdf4;
+            border-right: 4px solid #22c55e;
+            padding: 10px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
 
-    .card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.15);
-    }
+        .vision-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 4rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
 
-    .card h3 {
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-
-    ul {
-      padding-left: 18px;
-    }
-
-    ul li {
-      margin-bottom: 8px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #e0e7ff;
-      color: var(--primary);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      margin-bottom: 12px;
-    }
-
-    footer {
-      background: var(--dark);
-      color: #cbd5f5;
-      text-align: center;
-      padding: 30px 20px;
-    }
-  </style>
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+    </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>Team <span>Computing</span></h1>
-    <p>
-      A student technical community focused on building strong foundations in programming,
-      problem solving, and practical technology skills.
-    </p>
-  </div>
+    <h1>🏕️ Camps & Programs</h1>
+    <p>الكامبات المتاحة والمقترحة لتأهيل الطلاب لسوق العمل</p>
 </header>
 
-<section>
-  <div class="section-title">
-    <h2>Who We Are</h2>
-    <p>
-      Team Computing is a student-driven technical team that empowers students through
-      hands-on learning, collaboration, and real-world projects.
-    </p>
-  </div>
-</section>
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            <h2><i class="fas fa-code"></i> Programming (C++)</h2>
+            <span class="badge">Level: Beginner</span>
+            <p><strong>الهدف:</strong> بناء أساس قوي في البرمجة والتفكير المنطقي.</p>
+            <ul>
+                <li>Variables, Loops, & Arrays</li>
+                <li>Functions & Strings</li>
+                <li>OOP (Classes, Encapsulation)</li>
+            </ul>
+            <div class="outcome-box">
+                ✅ <strong>النتيجة:</strong> بناء أنظمة مثل Student Management System.
+            </div>
+        </div>
 
-<section>
-  <div class="section-title">
-    <h2>What We Do</h2>
-    <p>Educational activities designed to build skills and confidence.</p>
-  </div>
+        <div class="card" style="border-top-color: #7c3aed;">
+            <h2><i class="fas fa-brain"></i> Problem Solving</h2>
+            <p><strong>الهدف:</strong> تنمية مهارات تحليل المشكلات وتحويلها إلى حلول منطقية.</p>
+            <ul>
+                <li>Algorithm Design</li>
+                <li>Mapping Logic to Code</li>
+                <li>Competitive Programming Basics</li>
+            </ul>
+            <div class="outcome-box">
+                ✅ <strong>النتيجة:</strong> الاستعداد للمسابقات التقنية العالمية.
+            </div>
+        </div>
 
-  <div class="grid">
-    <div class="card"><span class="badge">Education</span><p>Workshops & simplified sessions</p></div>
-    <div class="card"><span class="badge">Practice</span><p>Weekly challenges & competitions</p></div>
-    <div class="card"><span class="badge">Community</span><p>Discussion & knowledge sharing</p></div>
-    <div class="card"><span class="badge">Content</span><p>Social media & YouTube education</p></div>
-  </div>
-</section>
+        <div class="card" style="border-top-color: #06b6d4;">
+            <h2><i class="fas fa-mobile-alt"></i> Flutter Development</h2>
+            <p><strong>الهدف:</strong> ربط الدراسة بسوق العمل عبر تطبيقات الموبايل.</p>
+            <ul>
+                <li>Dart Programming</li>
+                <li>UI/UX Principles</li>
+                <li>State Management</li>
+            </ul>
+            <div class="outcome-box">
+                ✅ <strong>النتيجة:</strong> تطوير تطبيق موبايل متكامل قابل للنشر.
+            </div>
+        </div>
 
-<section>
-  <div class="section-title">
-    <h2>Our Camps</h2>
-    <p>Structured learning paths from fundamentals to real projects.</p>
-  </div>
+        <div class="card" style="border-top-color: #f59e0b;">
+            <h2><i class="fas fa-calculator"></i> Math 1 (Calculus)</h2>
+            <p><strong>الهدف:</strong> تبسيط المفاهيم الرياضية ودعم الطلاب أكاديميًا.</p>
+            <ul>
+                <li>Differentiation (تفاضل)</li>
+                <li>Integration (تكامل)</li>
+                <li>Engineering Applications</li>
+            </ul>
+            <div class="outcome-box">
+                ✅ <strong>النتيجة:</strong> تحسين الفهم الرياضي للمواد الجامعية.
+            </div>
+        </div>
 
-  <div class="grid">
-    <div class="card">
-      <h3>Programming Fundamentals (C++)</h3>
-      <ul>
-        <li>Functions & Data Structures</li>
-        <li>Object-Oriented Programming</li>
-        <li>Projects: Student System, Banking App</li>
-      </ul>
+        <div class="card" style="border-top-color: #ef4444;">
+            <h2><i class="fas fa-microchip"></i> Arduino & Embedded</h2>
+            <p><strong>الهدف:</strong> ربط البرمجة بالهاردوير بشكل عملي.</p>
+            <ul>
+                <li>Arduino Architecture</li>
+                <li>Interfacing Sensors</li>
+                <li>Reading Datasheets</li>
+            </ul>
+            <div class="outcome-box">
+                ✅ <strong>النتيجة:</strong> تنفيذ مشاريع مثل Smart Lighting & Obstacle Avoiding.
+            </div>
+        </div>
+
+        <div class="card" style="border-top-color: #10b981;">
+            <h2><i class="fas fa-project-diagram"></i> Logic Design</h2>
+            <p><strong>الهدف:</strong> بناء فهم قوي للدوائر المنطقية والأنظمة الرقمية.</p>
+            <ul>
+                <li>Logic Gates & ICs</li>
+                <li>Electronics Basics</li>
+                <li>Hardware Implementation</li>
+            </ul>
+            <div class="outcome-box">
+                ✅ <strong>النتيجة:</strong> تصميم دوائر منطقية واقعية.
+            </div>
+        </div>
     </div>
 
-    <div class="card">
-      <h3>Arduino & Embedded Systems</h3>
-      <ul>
-        <li>Hardware & Sensors</li>
-        <li>C/C++ for Embedded</li>
-        <li>Projects: Traffic Light, Smart Home</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Flutter Development</h3>
-      <ul>
-        <li>Mobile UI & Logic</li>
-        <li>Complete Mobile Application</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Logic Design</h3>
-      <ul>
-        <li>Digital Circuits & ICs</li>
-        <li>Hardware Implementation</li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <section class="vision-section">
+        <h2>✨ رؤيتنا | Our Vision</h2>
+        <p>صناعة جيل واعي تقنيًا، قادر على التعلم الذاتي، والعمل الجماعي، وتحويل المعرفة إلى تطبيق عملي حقيقي.</p>
+    </section>
+</div>
 
 <footer>
-  <p>© 2026 Team Computing — Learn. Build. Innovate.</p>
+    <p>© 2024 Camps & Programs Community</p>
 </footer>
 
 </body>
